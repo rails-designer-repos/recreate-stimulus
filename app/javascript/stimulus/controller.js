@@ -1,15 +1,17 @@
-import { mountTargets } from "stimulus/target"
+import { wireTargets } from "stimulus/target"
+import { wireValues } from "stimulus/value"
 
 class Controller {
   #element
 
   static targets = []
+  static values = {}
 
   constructor(element) {
     this.#element = element
 
     this.initialize()
-    this.#apply()
+    this.#rig()
   }
 
   get element() {
@@ -22,10 +24,11 @@ class Controller {
 
   // private
 
-  #apply() {
+  #rig() {
     const identifier = this.element.getAttribute("data-controller")
 
-    mountTargets(this, identifier)
+    wireTargets(this, identifier)
+    wireValues(this, identifier)
   }
 }
 

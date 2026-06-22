@@ -1,4 +1,4 @@
-export function mountTargets(controller, identifier) {
+export function wireTargets(controller, identifier) {
   const targets = controller.constructor.targets
 
   if (!targets || targets.length === 0) return
