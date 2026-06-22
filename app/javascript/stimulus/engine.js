@@ -27,6 +27,10 @@ class Engine {
     this.#observer = null
   }
 
+  controllerFor(element) {
+    return this.#connections.get(element) ?? null
+  }
+
   // private
 
   #wireUp(root) {

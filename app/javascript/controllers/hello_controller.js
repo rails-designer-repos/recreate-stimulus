@@ -1,14 +1,21 @@
 import Controller from "stimulus/controller"
 
 class HelloController extends Controller {
-  connect() {
-    console.log("[Stimulus] Hello controller connected", this.element)
+  static targets = ["name", "output"]
 
-    this.element.textContent = "Hello from the Stimulus recreation 👋"
+  connect() {
+    console.log("[Stimulus] Hello controller connected")
   }
 
   disconnect() {
     console.log("[Stimulus] Hello controller disconnected")
+  }
+
+  greet(event) {
+    const name = this.nameTarget.value || "Stranger"
+    const greeting = `Hello, ${name}!`
+
+    this.outputTarget.textContent = greeting
   }
 }
 
